@@ -21,3 +21,34 @@ int main(){
 }
 
 //Do not modify source code above this line 
+
+void inputMatrix(double M1[][N]){
+	for(int i = 0 ; i < N ; i++){
+		cout << "Row " << i+1 << ": ";
+		for(int j = 0 ; j < N; j++){
+			cin >> M1[i][j];
+		}
+		
+	}
+}
+
+void findLocalMax(const double M1[][N], bool M2[][N]){
+	for(int i = 1;i < N-1; i++){
+		for(int j = 1; j < N-1; j++){
+			if(M1[i-1][j] <= M1[i][j] && M1[i+1][j] <= M1[i][j] && M1[i][j-1] <= M1[i][j] && M1[i][j+1] <= M1[i][j]){
+				M2[i][j] = 1;
+			}else{
+				M2[i][j] = 0;
+			}
+		}
+	}
+}
+
+void showMatrix(const bool M2[][N]){
+	for(int i = 0;i < N; i++){
+		for(int j = 0; j < N; j++){
+			cout << M2[i][j] << " ";
+		}
+		cout << "\n";
+	}
+}
